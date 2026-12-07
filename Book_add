@@ -1,0 +1,19 @@
+@app.route("/book/add", methods=["GET", "POST"])
+@login_required
+def add_book():
+    if request.method == "POST":
+        book = Book(
+            title=request.form["title"],
+            author=request.form["author"],
+            year=request.form.get("year") or None,
+            isbn=request.form.get("isbn"),
+            user_id=current_user.id
+        )
+
+        db.session.add(book)
+        db.session.commit()
+
+        flash("Book added successfully")
+        return redirect(url_for("dashboard"))
+
+    return render_template("book_form.html", book=None)
