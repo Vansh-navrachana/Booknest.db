@@ -1,0 +1,30 @@
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        username = request.form["username"]
+        email = request.form["email"]
+        full_name = request.form["full_name"]
+        password = request.form["password"]
+
+        if User.query.filter_by(username=username).first():
+            flash("Username already exists")
+            return redirect(url_for("register"))
+
+        if User.query.filter_by(email=email).first():
+            flash("Email already exists")
+            return redirect(url_for("register"))
+
+        user = User(
+            username=username,
+            email=email,
+            full_name=full_name,
+            password_hash=generate_password_hash(password)
+        )
+
+        db.session.add(user)
+        db.session.commit()
+
+        flash("Registration successful")
+        return redirect(url_for("login"))
+
+    return render_template("register.html")
