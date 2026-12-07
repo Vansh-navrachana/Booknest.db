@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BookNest</title>
+</head>
+<body>
+    <h1>BookNest</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if current_user.is_authenticated %}
+        <p>Welcome, {{ current_user.full_name }}</p>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('profile_edit') }}">Edit Profile</a>
+        <form action="{{ url_for('logout') }}" method="POST">
+            <button type="submit">Logout</button>
+        </form>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>
