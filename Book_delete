@@ -1,0 +1,16 @@
+@app.route("/book/delete/<int:book_id>", methods=["POST"])
+@login_required
+def delete_book(book_id):
+    book = db.session.get(Book, book_id)
+
+    if book is None:
+        abort(404)
+
+    if book.user_id != current_user.id:
+        abort(403)
+
+    db.session.delete(book)
+    db.session.commit()
+
+    flash("Book deleted successfully")
+    return redirect(url_for("dashboard"))
