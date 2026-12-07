@@ -1,0 +1,15 @@
+BookNest/
+│
+├── app.py
+├── booknest.db
+├── migrations/
+│
+├── templates/
+│   ├── base.html
+│   ├── register.html
+│   ├── login.html
+│   ├── dashboard.html
+│   ├── book_form.html
+│   └── profile_edit.html
+│
+└── requirements.txt
