@@ -1,0 +1,5 @@
+@app.route("/dashboard")
+@login_required
+def dashboard():
+    books = Book.query.filter_by(user_id=current_user.id).all()
+    return render_template("dashboard.html", books=books)
