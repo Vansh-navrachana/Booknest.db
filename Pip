@@ -1,0 +1,12 @@
+pip install Flask Flask-SQLAlchemy Flask-Migrate Flask-Login Werkzeug
+
+
+flask --app app db init
+
+flask --app app db migrate -m "Create User and Book tables"
+
+flask --app app db upgrade
+
+flask --app app db migrate -m "Add ISBN column to Book"
+
+flask --app app db upgrade
