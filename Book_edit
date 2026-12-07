@@ -1,0 +1,23 @@
+@app.route("/book/edit/<int:book_id>", methods=["GET", "POST"])
+@login_required
+def edit_book(book_id):
+    book = db.session.get(Book, book_id)
+
+    if book is None:
+        abort(404)
+
+    if book.user_id != current_user.id:
+        abort(403)
+
+    if request.method == "POST":
+        book.title = request.form["title"]
+        book.author = request.form["author"]
+        book.year = request.form.get("year") or None
+        book.isbn = request.form.get("isbn")
+
+        db.session.commit()
+
+        flash("Book updated successfully")
+        return redirect(url_for("dashboard"))
+
+    return render_template("book_form.html", book=book)
