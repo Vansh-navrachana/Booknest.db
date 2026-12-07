@@ -1,0 +1,16 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Profile</h2>
+
+<form method="POST">
+    <input name="full_name" placeholder="Full Name"
+           value="{{ current_user.full_name }}" required>
+
+    <input name="email" type="email" placeholder="Email"
+           value="{{ current_user.email }}" required>
+
+    <button type="submit">Update Profile</button>
+</form>
+
+{% endblock %}
